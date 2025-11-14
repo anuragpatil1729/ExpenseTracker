@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="app-header">
+      <div class="app-title">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#2563EB"/><path d="M7 12h10M7 8h10M7 16h6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <h1>Expense Tracker</h1>
+          <div class="subtitle">Simple. Local. Colorful.</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="theme-toggle" title="Toggle theme" aria-pressed="false">🌙</button>
+      </div>
+    </header>
+
+    <section class="card form-card">
+      <div class="quick-add">
+        <button class="qa" data-desc="Coffee" data-amount="3.00" data-category="Food">☕ Coffee $3</button>
+        <button class="qa" data-desc="Groceries" data-amount="50.00" data-category="Shopping">🛒 Groceries $50</button>
+        <button class="qa" data-desc="Transport" data-amount="10.00" data-category="Transport">🚕 Transport $10</button>
+        <button class="qa" data-desc="Lunch" data-amount="12.00" data-category="Food">🍔 Lunch $12</button>
+      </div>
+      <form id="expense-form">
+        <input type="hidden" id="expense-id">
+        <div class="row">
+          <label class="field">Description
+            <input id="description" required placeholder="e.g., Coffee">
+            <small class="error" id="err-description"></small>
+          </label>
+          <label class="field">Amount
+            <input id="amount" type="number" min="0" step="0.01" required placeholder="12.50">
+            <small class="error" id="err-amount"></small>
+          </label>
+        </div>
+        <div class="row">
+          <label class="field">Date
+            <input id="date" type="date" required>
+            <small class="error" id="err-date"></small>
+          </label>
+          <label class="field">Category
+            <select id="category">
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Utilities">Utilities</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+        </div>
+        <div class="row actions">
+          <button type="submit" id="save-btn" disabled>Add Expense</button>
+          <button type="button" id="reset-btn" class="muted">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card filters">
+  <div class="row toolbar">
+        <label>Filter category
+          <select id="filter-category">
+            <option value="All">All</option>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Utilities">Utilities</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+        <label>From <input id="filter-from" type="date"></label>
+        <label>To <input id="filter-to" type="date"></label>
+        <label>Search <input id="search" placeholder="search description"></label>
+        <button id="apply-filters" class="muted">Apply</button>
+        <button id="clear-filters" class="muted">Clear</button>
+        <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+          <div class="split-export">
+            <button id="export-filtered" class="muted">Export (Filtered)</button>
+            <button id="export-all" class="muted">Export (All)</button>
+          </div>
+          <input id="import-file" type="file" accept="text/csv" style="display:none">
+          <button id="import-csv" class="muted">Import CSV</button>
+          <button id="clear-all" class="muted">Clear All</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card summary">
+      <div class="row">
+        <div>Total: <strong id="total">$0.00</strong></div>
+        <div>Count: <strong id="count">0</strong></div>
+      </div>
+    </section>
+
+    <section class="card list">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+        <div class="small">Sort:</div>
+        <button id="sort-date" class="muted small">Date</button>
+        <button id="sort-amount" class="muted small">Amount</button>
+      </div>
+      <table id="expenses-table">
+        <thead>
+          <tr><th>Date</th><th>Description</th><th>Category</th><th>Amount</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="expenses-body"></tbody>
+      </table>
+      <div id="pagination" class="pagination" aria-hidden="true">
+        <button id="page-prev" class="muted">◀ Prev</button>
+        <span id="page-info" class="small">Page 1</span>
+        <button id="page-next" class="muted">Next ▶</button>
+      </div>
+    </section>
+
+    <section class="card chart-card">
+      <h3>Spending by Category</h3>
+      <canvas id="category-chart" height="140"></canvas>
+      <div id="category-legend" class="legend"></div>
+    </section>
+
+    <!-- Modal for confirmations -->
+    <div id="modal" class="modal" aria-hidden="true">
+      <div class="modal-body">
+        <p id="modal-text">Are you sure?</p>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+          <button id="modal-cancel" class="muted">Cancel</button>
+          <button id="modal-confirm">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toasts -->
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+
+    <footer class="credit">Local data only — stored in your browser.</footer>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

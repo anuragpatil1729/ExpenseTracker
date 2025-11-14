@@ -1,0 +1,90 @@
+:root{--bg:#f6f7fb;--card:#ffffff;--muted:#6b7280;--accent:#2563eb;--danger:#dc2626}
+:root[data-theme='dark']{
+	--bg: #0b1220;
+	--card: #0f1724;
+	--muted: #9ca3af;
+	--accent: #60a5fa;
+	--danger: #fb7185;
+}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+*{box-sizing:border-box}
+body{font-family:Inter,Roboto,system-ui,-apple-system,Segoe UI,Arial;margin:0;background:var(--bg);color:#0f1724}
+.container{max-width:1100px;margin:28px auto;padding:20px}
+h1{margin:0}
+.card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 8px 24px rgba(16,24,40,0.06);margin-bottom:16px}
+.form-card label{display:flex;flex-direction:column;font-size:14px;margin-right:8px}
+.row{display:flex;gap:12px;align-items:center}
+.row.actions{justify-content:flex-start;margin-top:12px}
+input,select,button{font-size:14px;padding:10px;border:1px solid rgba(15,23,42,0.06);border-radius:10px}
+button{background:var(--accent);color:white;border:none;cursor:pointer;padding:10px 12px}
+button.muted{background:transparent;color:var(--muted);border:1px solid transparent;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+.filters .row{flex-wrap:wrap}
+.list table{width:100%;border-collapse:collapse;border-radius:8px;overflow:hidden}
+.list th,.list td{padding:12px 14px;text-align:left;border-bottom:1px solid rgba(15,23,42,0.04)}
+.credit{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+@media(max-width:780px){.row{flex-direction:column;align-items:stretch}.app-header{flex-direction:column;align-items:flex-start;gap:12px}}
+.button-delete{background:transparent;color:var(--danger);border:1px solid transparent;cursor:pointer}
+.small{font-size:13px;color:var(--muted)}
+.toolbar input[type="file"]{display:none}
+.chart-card canvas{width:100%}
+.toolbar .muted{border-radius:8px;padding:8px 10px}
+.toolbar input[type="text"], .toolbar input[type="date"], .toolbar select{min-width:120px;border-radius:8px}
+.toolbar label{display:flex;flex-direction:column;font-size:13px}
+
+/* form fields */
+.field { display:flex; flex-direction:column; }
+.field .error{color:var(--danger);font-size:12px;height:16px;margin-top:6px}
+
+/* split export */
+.split-export{display:flex;gap:6px}
+.split-export button{border-radius:8px;padding:8px 10px}
+
+/* modal */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.5);z-index:999}
+.modal[aria-hidden="false"]{display:flex}
+.modal-body{background:var(--card);padding:18px;border-radius:12px;min-width:320px}
+
+/* toasts */
+.toasts{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:8px;z-index:1000}
+.toast{background:#111;color:white;padding:10px 12px;border-radius:10px;box-shadow:0 12px 30px rgba(2,6,23,0.12);opacity:0;transform:translateY(8px);animation:toast-in .32s forwards}
+.toast.success{background:#10b981}
+.toast.warn{background:#f59e0b}
+.toast.error{background:#ef4444}
+
+@keyframes toast-in{to{opacity:1;transform:none}}
+
+/* header, quick-add, legend and transitions */
+.app-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.app-title{display:flex;gap:14px;align-items:center}
+.app-title h1{margin:0;font-size:20px}
+.subtitle{font-size:13px;color:var(--muted)}
+.header-actions button{background:transparent;border:1px solid transparent;font-size:18px;padding:6px 8px;border-radius:8px;cursor:pointer}
+
+.quick-add{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.quick-add .qa{background:linear-gradient(90deg,var(--accent),#8b5cf6);color:white;border:none;padding:8px 12px;border-radius:10px;cursor:pointer;box-shadow:0 6px 18px rgba(37,99,235,0.08)}
+
+.list tbody tr:hover{background:rgba(37,99,235,0.04)}
+.amount-positive{color:#059669}
+.amount-negative{color:var(--danger)}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.legend .chip{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,0.04);padding:6px 8px;border-radius:999px;font-size:13px}
+.legend .color{width:12px;height:12px;border-radius:3px}
+
+/* pagination */
+.pagination{display:flex;align-items:center;gap:12px;margin-top:12px}
+.pagination button{border-radius:8px;padding:6px 10px}
+
+/* transitions */
+*{transition:background-color .18s ease,color .18s ease,border-color .18s ease}
+
+/* action icon buttons in table */
+.btn-icon, .btn-delete{background:transparent;border:1px solid rgba(15,23,42,0.04);padding:6px;border-radius:8px;margin-right:6px;cursor:pointer}
+.btn-delete{border-color:transparent}
+.btn-icon svg, .btn-delete svg{display:block}
+.empty{padding:24px}
+
+/* improved inputs and buttons focus */
+input:focus, select:focus, button:focus{outline:none;box-shadow:0 6px 18px rgba(37,99,235,0.08)}
